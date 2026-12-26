@@ -513,16 +513,17 @@ float Terathon::Exp(float x)
 	{
 		x -= f;
 
-		float r = 1.0F / 362880.0F;
-		r = r * x + 1.0F / 40320.0F;
-		r = r * x + 1.0F / 5040.0F;
-		r = r * x + 1.0F / 720.0F;
-		r = r * x + 1.0F / 120.0F;
-		r = r * x + 1.0F / 24.0F;
-		r = r * x + 1.0F / 6.0F;
-		r = r * x + 0.5F;
+		float x2 = x * x;
+		float x4 = x2 * x2;
 
-		return ((r * (x * x) + (x + 1.0F)) * reinterpret_cast<const float *>(table)[(i < 179) ? i : 179]);
+		float p0 = 0.5F + x * (1.0F / 6.0F);
+		float p1 = (1.0F / 24.0F) + x * (1.0F / 120.0F);
+		float p2 = (1.0F / 720.0F) + x * (1.0F / 5040.0F);
+		float p3 = (1.0F / 40320.0F) + x * (1.0F / 362880.0F);
+
+		float r = (p0 + x2 * p1) + x4 * (p2 + x2 * p3);
+
+		return ((r * x2 + (x + 1.0F)) * reinterpret_cast<const float *>(table)[(i < 179) ? i : 179]);
 	}
 
 	return (0.0F);
